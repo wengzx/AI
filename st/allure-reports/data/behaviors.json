@@ -1,0 +1,26 @@
+{
+  "uid" : "b1a8273437954620fa374b796ffaacdd",
+  "name" : "behaviors",
+  "children" : [ {
+    "name" : "网站登录测试",
+    "children" : [ {
+      "name" : "登录成功场景",
+      "children" : [ {
+        "name" : "测试打开百度",
+        "uid" : "bf2dd0b6b1f4a30e",
+        "parentUid" : "b912a64c3ecc1f1c28b5127103b4b444",
+        "status" : "passed",
+        "time" : {
+          "start" : 1749201908706,
+          "stop" : 1749201919112,
+          "duration" : 10406
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "b912a64c3ecc1f1c28b5127103b4b444"
+    } ],
+    "uid" : "69536d3da18c9718540f34e0a8ba9d84"
+  } ]
+}

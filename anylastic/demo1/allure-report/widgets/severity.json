@@ -1,0 +1,31 @@
+[ {
+  "uid" : "263d1feacbeafd61",
+  "name" : "test_add_negative",
+  "time" : {
+    "start" : 1744945217297,
+    "stop" : 1744945217297,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "c133ddc524f6396e",
+  "name" : "test_add_zero",
+  "time" : {
+    "start" : 1744945217298,
+    "stop" : 1744945217298,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "a379554427490ed4",
+  "name" : "test_add_positive",
+  "time" : {
+    "start" : 1744945217296,
+    "stop" : 1744945217296,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "severity" : "normal"
+} ]

@@ -1,0 +1,73 @@
+{
+  "uid" : "98d3104e051c652961429bf95fa0b5d6",
+  "name" : "suites",
+  "children" : [ {
+    "name" : "test_allure",
+    "children" : [ {
+      "name" : "TestAdd",
+      "children" : [ {
+        "name" : "test_add_positive",
+        "uid" : "eb03bd767cf34a20",
+        "parentUid" : "56f381026588fc249e62e1ac94e70ecd",
+        "status" : "passed",
+        "time" : {
+          "start" : 1744944998391,
+          "stop" : 1744944998392,
+          "duration" : 1
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      }, {
+        "name" : "test_add_negative",
+        "uid" : "2f0ac4b796218c55",
+        "parentUid" : "56f381026588fc249e62e1ac94e70ecd",
+        "status" : "passed",
+        "time" : {
+          "start" : 1744944998393,
+          "stop" : 1744944998393,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      }, {
+        "name" : "test_add_zero",
+        "uid" : "f338b0df8577369e",
+        "parentUid" : "56f381026588fc249e62e1ac94e70ecd",
+        "status" : "passed",
+        "time" : {
+          "start" : 1744944998394,
+          "stop" : 1744944998394,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "56f381026588fc249e62e1ac94e70ecd"
+    } ],
+    "uid" : "fbee53df8487942ba5333ea9eebb3863"
+  }, {
+    "name" : "test_login",
+    "children" : [ {
+      "name" : "TestLogin",
+      "children" : [ {
+        "name" : "使用正确的用户名和密码登录",
+        "uid" : "d83b9a9efad67119",
+        "parentUid" : "e75455cf76bd95e9050e793836e5ab99",
+        "status" : "passed",
+        "time" : {
+          "start" : 1744945000934,
+          "stop" : 1744945006158,
+          "duration" : 5224
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "e75455cf76bd95e9050e793836e5ab99"
+    } ],
+    "uid" : "7db21133bf389fa43eef71e3fe0b0e68"
+  } ]
+}

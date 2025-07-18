@@ -1,0 +1,26 @@
+{
+  "uid" : "b1a8273437954620fa374b796ffaacdd",
+  "name" : "behaviors",
+  "children" : [ {
+    "name" : "Generated Tests",
+    "children" : [ {
+      "name" : "Test Case: login",
+      "children" : [ {
+        "name" : "test_generated_case",
+        "uid" : "626bbd93af542b1f",
+        "parentUid" : "918e1788147deee2b117bade4fcca53a",
+        "status" : "passed",
+        "time" : {
+          "start" : 1747029064535,
+          "stop" : 1747029064538,
+          "duration" : 3
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "918e1788147deee2b117bade4fcca53a"
+    } ],
+    "uid" : "e66e7921a7e20042a85b462d1e24a140"
+  } ]
+}

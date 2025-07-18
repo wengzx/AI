@@ -1,0 +1,59 @@
+{
+  "2816109a7b218928f0aaf0593c1c26bb" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "263d1feacbeafd61",
+      "status" : "passed",
+      "time" : {
+        "start" : 1744945217297,
+        "stop" : 1744945217297,
+        "duration" : 0
+      }
+    } ]
+  },
+  "39a4d949ad99a939092bcf515232682c" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "c133ddc524f6396e",
+      "status" : "passed",
+      "time" : {
+        "start" : 1744945217298,
+        "stop" : 1744945217298,
+        "duration" : 0
+      }
+    } ]
+  },
+  "2663e7b302cb78410794fedf32667f7a" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "a379554427490ed4",
+      "status" : "passed",
+      "time" : {
+        "start" : 1744945217296,
+        "stop" : 1744945217296,
+        "duration" : 0
+      }
+    } ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "uid" : "ab17fc5a4eb3bca4b216b548c7f9fcbc",
+  "name" : "timeline",
+  "children" : [ {
+    "name" : "W202531113389",
+    "children" : [ {
+      "name" : "29192-MainThread",
+      "children" : [ {
+        "name" : "test_generated_case",
+        "uid" : "d853c1e5378f4b8f",
+        "parentUid" : "637c6533945946d1f4d0f78323d51598",
+        "status" : "passed",
+        "time" : {
+          "start" : 1748585129735,
+          "stop" : 1748585129739,
+          "duration" : 4
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "637c6533945946d1f4d0f78323d51598"
+    } ],
+    "uid" : "b2504ba0db347c56fa2e7919a27abd1a"
+  } ]
+}

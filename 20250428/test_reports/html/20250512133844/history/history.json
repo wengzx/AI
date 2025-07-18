@@ -1,0 +1,21 @@
+{
+  "dfd4ee62e9c5066425181e2f0b2bf67c" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "726840d44cbe17bc",
+      "status" : "passed",
+      "time" : {
+        "start" : 1747028325252,
+        "stop" : 1747028325261,
+        "duration" : 9
+      }
+    } ]
+  }
+}

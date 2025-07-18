@@ -1,0 +1,52 @@
+{
+  "uid" : "98d3104e051c652961429bf95fa0b5d6",
+  "name" : "suites",
+  "children" : [ {
+    "name" : "test_allure",
+    "children" : [ {
+      "name" : "TestAdd",
+      "children" : [ {
+        "name" : "test_add_positive",
+        "uid" : "d084b55294e530c",
+        "parentUid" : "56f381026588fc249e62e1ac94e70ecd",
+        "status" : "passed",
+        "time" : {
+          "start" : 1749093235394,
+          "stop" : 1749093235395,
+          "duration" : 1
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      }, {
+        "name" : "test_add_negative",
+        "uid" : "758e9a2865a95f2f",
+        "parentUid" : "56f381026588fc249e62e1ac94e70ecd",
+        "status" : "passed",
+        "time" : {
+          "start" : 1749093235396,
+          "stop" : 1749093235396,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      }, {
+        "name" : "test_add_zero",
+        "uid" : "3ce8b9772ba8303f",
+        "parentUid" : "56f381026588fc249e62e1ac94e70ecd",
+        "status" : "passed",
+        "time" : {
+          "start" : 1749093235401,
+          "stop" : 1749093235401,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "56f381026588fc249e62e1ac94e70ecd"
+    } ],
+    "uid" : "fbee53df8487942ba5333ea9eebb3863"
+  } ]
+}

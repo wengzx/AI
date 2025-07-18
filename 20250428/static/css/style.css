@@ -1,0 +1,16 @@
+/* 删除按钮悬停效果 */
+.delete-case:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s;
+}
+
+/* 表格行淡出动画 */
+tr {
+    transition: all 0.4s ease;
+}
+
+/* Toast 样式 */
+.toast {
+    background-color: rgba(var(--bs-${type}-rgb), 0.95);
+    border: 1px solid var(--bs-${type}-border-subtle);
+}

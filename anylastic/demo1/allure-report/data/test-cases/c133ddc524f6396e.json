@@ -1,0 +1,53 @@
+{
+  "uid" : "c133ddc524f6396e",
+  "name" : "test_add_zero",
+  "fullName" : "test_ss.TestAdd#test_add_zero",
+  "historyId" : "39a4d949ad99a939092bcf515232682c",
+  "time" : {
+    "start" : 1744945217298,
+    "stop" : 1744945217298,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ ],
+  "afterStages" : [ ],
+  "labels" : [ {
+    "name" : "suite",
+    "value" : "test_ss"
+  }, {
+    "name" : "subSuite",
+    "value" : "TestAdd"
+  }, {
+    "name" : "host",
+    "value" : "W202531113389"
+  }, {
+    "name" : "thread",
+    "value" : "12500-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "test_ss"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ ],
+    "tags" : [ ]
+  },
+  "source" : "c133ddc524f6396e.json",
+  "parameterValues" : [ ]
+}

@@ -1,0 +1,62 @@
+{
+  "uid" : "df110429638ac67a",
+  "name" : "test_generated_case",
+  "fullName" : "test_reports.test_js.test_api_ui.TestGeneratedCases#test_generated_case",
+  "historyId" : "dfd4ee62e9c5066425181e2f0b2bf67c",
+  "time" : {
+    "start" : 1748600553319,
+    "stop" : 1748600553327,
+    "duration" : 8
+  },
+  "status" : "passed",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ ],
+  "afterStages" : [ ],
+  "labels" : [ {
+    "name" : "story",
+    "value" : "Test Case: login"
+  }, {
+    "name" : "feature",
+    "value" : "Generated Tests"
+  }, {
+    "name" : "parentSuite",
+    "value" : "test_reports.test_js"
+  }, {
+    "name" : "suite",
+    "value" : "test_api_ui"
+  }, {
+    "name" : "subSuite",
+    "value" : "TestGeneratedCases"
+  }, {
+    "name" : "host",
+    "value" : "W202531113389"
+  }, {
+    "name" : "thread",
+    "value" : "21412-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "test_reports.test_js.test_api_ui"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ ],
+    "tags" : [ ]
+  },
+  "source" : "df110429638ac67a.json",
+  "parameterValues" : [ ]
+}

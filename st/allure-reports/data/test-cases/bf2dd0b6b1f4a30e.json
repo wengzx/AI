@@ -1,0 +1,92 @@
+{
+  "uid" : "bf2dd0b6b1f4a30e",
+  "name" : "测试打开百度",
+  "fullName" : "UI_case.test_baidu.TestLogin#test_login_success",
+  "historyId" : "cdc2aa971bbcad1df4272b33a4222190",
+  "time" : {
+    "start" : 1749201908706,
+    "stop" : 1749201919112,
+    "duration" : 10406
+  },
+  "status" : "passed",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ {
+    "name" : "browser",
+    "time" : {
+      "start" : 1749201905436,
+      "stop" : 1749201908705,
+      "duration" : 3269
+    },
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false,
+    "stepsCount" : 0,
+    "hasContent" : false
+  } ],
+  "afterStages" : [ {
+    "name" : "browser::0",
+    "time" : {
+      "start" : 1749201919113,
+      "stop" : 1749201921231,
+      "duration" : 2118
+    },
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false,
+    "stepsCount" : 0,
+    "hasContent" : false
+  } ],
+  "labels" : [ {
+    "name" : "story",
+    "value" : "登录成功场景"
+  }, {
+    "name" : "feature",
+    "value" : "网站登录测试"
+  }, {
+    "name" : "parentSuite",
+    "value" : "UI_case"
+  }, {
+    "name" : "suite",
+    "value" : "test_baidu"
+  }, {
+    "name" : "subSuite",
+    "value" : "TestLogin"
+  }, {
+    "name" : "host",
+    "value" : "W202531113389"
+  }, {
+    "name" : "thread",
+    "value" : "14132-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "UI_case.test_baidu"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ ],
+    "tags" : [ ]
+  },
+  "source" : "bf2dd0b6b1f4a30e.json",
+  "parameterValues" : [ ]
+}

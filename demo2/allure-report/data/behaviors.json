@@ -1,0 +1,65 @@
+{
+  "uid" : "b1a8273437954620fa374b796ffaacdd",
+  "name" : "behaviors",
+  "children" : [ {
+    "name" : "test_add_positive",
+    "uid" : "eb03bd767cf34a20",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1744944998391,
+      "stop" : 1744944998392,
+      "duration" : 1
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ ]
+  }, {
+    "name" : "test_add_negative",
+    "uid" : "2f0ac4b796218c55",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1744944998393,
+      "stop" : 1744944998393,
+      "duration" : 0
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ ]
+  }, {
+    "name" : "test_add_zero",
+    "uid" : "f338b0df8577369e",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1744944998394,
+      "stop" : 1744944998394,
+      "duration" : 0
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ ]
+  }, {
+    "name" : "网站登录测试",
+    "children" : [ {
+      "name" : "登录成功场景",
+      "children" : [ {
+        "name" : "使用正确的用户名和密码登录",
+        "uid" : "d83b9a9efad67119",
+        "parentUid" : "b912a64c3ecc1f1c28b5127103b4b444",
+        "status" : "passed",
+        "time" : {
+          "start" : 1744945000934,
+          "stop" : 1744945006158,
+          "duration" : 5224
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "b912a64c3ecc1f1c28b5127103b4b444"
+    } ],
+    "uid" : "69536d3da18c9718540f34e0a8ba9d84"
+  } ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>性能测试平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>性能测试平台</h1>
+        <form id="test-form">
+            <div class="form-group">
+                <label for="url">URL:</label>
+                <input type="url" class="form-control" id="url" name="url" placeholder="输入要测试的url" required>
+            </div>
+            <div class="form-group">
+                <label for="concurrency">并发数:</label>
+                <input type="number" class="form-control" id="concurrency" name="concurrency" placeholder="并发请求数" required min="1">
+            </div>
+            <div class="form-group">
+                <label for="method">HTTP 方法:</label>
+                <select class="form-control" id="method" name="method" required>
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                </select>
+            </div>
+            <div class="form-group" id="post-data-group" style="display: none;">
+                <label for="post_data">POST 数据 (JSON 格式):</label>
+                <textarea class="form-control" id="post_data" name="post_data" rows="3" placeholder='{"key": "value"}'></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">运行测试</button>
+        </form>
+        <div class="mt-4" id="results"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Show/hide POST data field based on selected method
+            $('#method').change(function() {
+                if ($(this).val() === 'POST') {
+                    $('#post-data-group').show();
+                } else {
+                    $('#post-data-group').hide();
+                }
+            });
+
+            $('#test-form').submit(function(e) {
+                e.preventDefault();
+
+                $('#results').html('<p>Running test, please wait...</p>');  // Feedback to the user
+
+                $.ajax({
+                    url: '/test',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function(data) {
+                        if (data.error) {
+                            $('#results').html(`<div class="alert alert-danger">${data.error}</div>`);
+                        } else {
+                            $('#results').html(`
+                                <h3>测试结果:</h3>
+                                <p><strong>最大响应时间:</strong> ${data.max_response_time.toFixed(2)} 秒</p>
+                                <p><strong>最小响应时间:</strong> ${data.min_response_time.toFixed(2)} 秒</p>
+                                <p><strong>平均响应时间:</strong> ${data.avg_response_time.toFixed(2)} 秒</p>
+                                <p><strong>总响应时间:</strong> ${data.total_response_time.toFixed(2)} 秒</p>
+                                <p><strong>吞吐量:</strong> ${data.throughput.toFixed(2)} 请求/秒</p>
+                                <p><strong>错误率:</strong> ${data.error_rate.toFixed(2)}%</p>
+                                <p><strong>CPU 使用率:</strong> ${data.cpu_usage}%</p>
+                                <p><strong>内存使用率:</strong> ${data.memory_usage}%</p>
+                                ${data.errors.length > 0 ? '<h4>Errors:</h4><ul>' + data.errors.map(e => `<li>${e}</li>`).join('') + '</ul>' : ''}
+                            `);
+                        }
+                    },
+                    error: function(xhr) {
+                        $('#results').html(`<div class="alert alert-danger">Error: ${xhr.responseJSON.error}</div>`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

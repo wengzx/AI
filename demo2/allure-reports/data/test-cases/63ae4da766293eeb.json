@@ -1,0 +1,53 @@
+{
+  "uid" : "63ae4da766293eeb",
+  "name" : "test_add_negative",
+  "fullName" : "test_allure.TestAdd#test_add_negative",
+  "historyId" : "530a215f49f0b62b0b086a3235ae7f87",
+  "time" : {
+    "start" : 1749103618124,
+    "stop" : 1749103618124,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ ],
+  "afterStages" : [ ],
+  "labels" : [ {
+    "name" : "suite",
+    "value" : "test_allure"
+  }, {
+    "name" : "subSuite",
+    "value" : "TestAdd"
+  }, {
+    "name" : "host",
+    "value" : "W202531113389"
+  }, {
+    "name" : "thread",
+    "value" : "39072-MainThread"
+  }, {
+    "name" : "framework",
+    "value" : "pytest"
+  }, {
+    "name" : "language",
+    "value" : "cpython3"
+  }, {
+    "name" : "package",
+    "value" : "test_allure"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ ],
+    "tags" : [ ]
+  },
+  "source" : "63ae4da766293eeb.json",
+  "parameterValues" : [ ]
+}

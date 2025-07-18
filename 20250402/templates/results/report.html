@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h3>测试报告列表</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>用例名称</th>
+                <th>生成时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in case.reports %}
+            <tr>
+                <td>{{ report.case.name }}</td>
+                <td>{{ report.generated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <a href="{{ url_for('download_report', filename=report.report_path.split('/')[-1]) }}"
+                       class="btn btn-sm btn-success">
+                       <i class="bi bi-download"></i> 下载
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

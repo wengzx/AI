@@ -1,0 +1,401 @@
+
+<script>
+// 使用序列化后的case数据
+const caseData = {{ case|tojson|safe if case else 'null' }};
+const steps = {{ steps|tojson|safe }};
+const caseId = caseData ? caseData.id : 0;
+</script>
+
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}新建{% else %}编辑{% endif %}测试用例{% endblock %}
+
+{% block extra_css %}
+<style>
+    .step-card {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+    }
+    .step-header {
+        cursor: pointer;
+        padding: 5px;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+    }
+    .step-body {
+        padding: 10px;
+    }
+    .keyword-params {
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5>{% if is_new %}新建{% else %}编辑{% endif %}测试用例</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control") }}
+            </div>
+            <div class="mb-3">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control", rows=3) }}
+            </div>
+            {% if not is_new %}
+            <div class="mb-3">
+                {{ form.test_type.label(class="form-label") }}
+                {{ form.test_type(class="form-control", disabled=true) }}
+            </div>
+            {% else %}
+            <div class="mb-3">
+                {{ form.test_type.label(class="form-label") }}
+                {{ form.test_type(class="form-control") }}
+            </div>
+            {% endif %}
+            {{ form.submit(class="btn btn-primary") }}
+        </form>
+
+        {% if not is_new %}
+        <hr>
+
+        <h5>测试步骤</h5>
+        <div id="steps-container">
+            {% for step in steps %}
+            <div class="step-card mb-3" data-index="{{ loop.index0 }}">
+                <div class="step-header d-flex justify-content-between">
+                    <span>步骤{{ loop.index }}. {{ step.keyword }}</span>
+
+                    <div>
+                          <button class="btn btn-sm btn-outline-primary edit-step-btn"
+                        data-index="{{ loop.index0 }}">
+                    <i class="fas fa-edit"></i> 编辑
+                </button>
+                        <button class="btn btn-sm btn-outline-danger delete-step">删除</button>
+                    </div>
+                </div>
+                <div class="step-body">
+                    <div class="keyword-params">
+                        {% for key, value in step.items() %}
+                            {% if key != 'keyword' %}
+                            <div class="mb-2">
+                                <strong>{{ key }}:</strong> {{ value }}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <!-- 添加步骤编辑模态框 -->
+<div class="modal fade" id="editStepModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">编辑测试步骤</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editStepForm">
+                    <input type="hidden" id="editStepIndex">
+                    <div class="mb-3">
+                        <label for="editKeyword" class="form-label">关键字</label>
+                        <select class="form-select" id="editKeyword" required>
+                            {% for value, label in keywords %}
+                            <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div id="editStepParamsContainer">
+                        <!-- 动态参数字段将在这里渲染 -->
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="saveEditedStep">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <div class="mt-3">
+            <select id="keyword-select" class="form-select">
+                <option value="">选择关键字...</option>
+                {% for value, label in keywords %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <div id="keyword-params" class="mt-3 p-3 border rounded" style="display: none;">
+                <form id="step-form">
+                    <div id="params-fields"></div>
+                    <button type="submit" class="btn btn-primary mt-2">添加步骤</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <form method="POST" action="{{ url_for('run_test_case', case_id=case.id) }}">
+                <button type="submit" class="btn btn-success">执行测试</button>
+                <!-- 在用例操作区域添加 -->
+
+            </form>
+<!--            <div class="report-section mt-4">-->
+<!--                <button class="btn btn-info" onclick="generateReport({{ case.id }})">-->
+<!--                生成测试报告-->
+<!--                </button>-->
+<!--                <div id="reportLinks" class="mt-2"></div>-->
+<!--                </div>-->
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+function generateReport(caseId) {
+    fetch(`/testcase/${caseId}/report`, { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const link = `<a href="../../static${data.report_url}/index.html" target="_blank" class="btn btn-link">
+                    <i class="bi bi-file-earmark-richtext"></i> 查看最新报告
+                </a>`;
+                document.getElementById('reportLinks').innerHTML = link;
+            }
+        });
+}
+</script>
+
+
+<script>
+$(document).ready(function() {
+    const keywordParamsMap = {
+        'open_browser': [],
+        'navigate': [
+            {name: 'url', label: 'URL', type: 'text', required: true}
+        ],
+        'click': [
+            {name: 'locator', label: '元素定位器(XPath)', type: 'text', required: true}
+        ],
+        'input_text': [
+            {name: 'locator', label: '元素定位器(XPath)', type: 'text', required: true},
+            {name: 'text', label: '输入文本', type: 'text', required: true}
+        ],
+        'verify_text': [
+            {name: 'locator', label: '元素定位器(XPath)', type: 'text', required: true},
+            {name: 'expected', label: '期望文本', type: 'text', required: true}
+        ],
+        'close_browser': [],
+        'get_token': [
+
+            {name: 'method', label: 'HTTP方法', type: 'select', options: ['GET', 'POST', 'PUT', 'DELETE'], required: true},
+            {name: 'url', label: 'URL', type: 'text', required: true},
+            {name: 'headers', label: '请求头(JSON)', type: 'textarea', placeholder: '{"Content-Type": "application/json"}'},
+            {name: 'service_name', label: 'Token 服务（可选）', type: 'text', required: true},
+            {name: 'token_field', label: 'Token 字段名', type: 'text', required: true},
+            {name: 'params', label: '查询参数(JSON)', type: 'textarea', placeholder: '{"key": "value"}'},
+            {name: 'data', label: '请求体(JSON)', type: 'textarea', placeholder: '{"key": "value"}'}
+        ],
+
+        'send_request': [
+
+            {name: 'method', label: 'HTTP方法', type: 'select', options: ['GET', 'POST', 'PUT', 'DELETE'], required: true},
+            {name: 'url', label: 'URL', type: 'text', required: true},
+            {name: 'headers', label: '请求头(JSON)', type: 'textarea', placeholder: '{"Content-Type": "application/json"}'},
+            {name: 'token_service', label: 'Token 服务（可选）', type: 'text', required: true},
+            {name: 'params', label: '查询参数(JSON)', type: 'textarea', placeholder: '{"key": "value"}'},
+            {name: 'data', label: '请求体(JSON)', type: 'textarea', placeholder: '{"key": "value"}'}
+        ],
+        'verify_status': [
+            {name: 'expected_status', label: '期望状态码', type: 'number', required: true}
+        ],
+        'verify_response': [
+            {name: 'key', label: '响应键', type: 'text', required: true},
+            {name: 'value', label: '期望值', type: 'text', required: true}
+        ]
+    };
+
+ // 编辑按钮点击事件
+    $('.edit-step-btn').click(function() {
+        const stepIndex = $(this).data('index');
+        const step = steps[stepIndex]; // steps是模板传递的变量
+
+        // 填充模态框
+        $('#editStepIndex').val(stepIndex);
+        $('#editKeyword').val(step.keyword);
+
+        // 渲染参数字段
+        renderStepParams(step.keyword, step);
+
+        // 显示模态框
+        $('#editStepModal').modal('show');
+    });
+
+// 关键字变化时重新渲染参数
+    $('#editKeyword').change(function() {
+        renderStepParams($(this).val(), {});
+    });
+
+    // 保存编辑后的步骤
+    $('#saveEditedStep').click(function() {
+        const stepIndex = $('#editStepIndex').val();
+        const keyword = $('#editKeyword').val();
+
+        // 收集表单数据
+        const stepData = { keyword };
+        $('#editStepForm .param-field').each(function() {
+            const paramName = $(this).data('param');
+            let paramValue;
+
+            if ($(this).is('select')) {
+                paramValue = $(this).val();
+            } else if ($(this).is('textarea')) {
+                try {
+                    paramValue = JSON.parse($(this).val());
+                } catch {
+                    paramValue = $(this).val();
+                }
+            } else {
+                paramValue = $(this).val();
+            }
+
+            stepData[paramName] = paramValue;
+        });
+        // 发送更新请求
+        $.ajax({
+            url: `/testcase/${caseId}/update_step/${stepIndex}`,
+            method: 'PUT',
+            contentType: 'application/json',
+            data: JSON.stringify(stepData),
+            success: function() {
+                $('#editStepModal').modal('hide');
+                location.reload(); // 刷新页面显示更新后的步骤
+            },
+            error: function(xhr) {
+                alert('更新步骤失败: ' + xhr.responseText);
+            }
+        });
+    });
+     // 渲染参数字段的函数
+    function renderStepParams(keyword, stepData) {
+        const $container = $('#editStepParamsContainer').empty();
+        const params = keywordParamsMap[keyword] || [];
+
+        params.forEach(param => {
+            const $formGroup = $('<div class="mb-3"></div>');
+            const $label = $(`<label class="form-label">${param.label}</label>`);
+            $formGroup.append($label);
+
+            let $input;
+            if (param.type === 'select') {
+                $input = $(`<select class="form-select param-field" data-param="${param.name}" ${param.required ? 'required' : ''}></select>`);
+                param.options.forEach(option => {
+                    $input.append(`<option value="${option}">${option}</option>`);
+                });
+            } else if (param.type === 'textarea') {
+                $input = $(`<textarea class="form-control param-field" data-param="${param.name}" ${param.required ? 'required' : ''}>${JSON.stringify(stepData[param.name] || '', null, 2)}</textarea>`);
+            } else {
+                $input = $(`<input type="${param.type}" class="form-control param-field" data-param="${param.name}" value="${stepData[param.name] || ''}" ${param.required ? 'required' : ''}>`);
+            }
+
+            $formGroup.append($input);
+            $container.append($formGroup);
+        });
+    }
+
+
+
+
+
+
+    $('#keyword-select').change(function() {
+        const keyword = $(this).val();
+        if (!keyword) {
+            $('#keyword-params').hide();
+            return;
+        }
+
+        const params = keywordParamsMap[keyword] || [];
+        const $paramsFields = $('#params-fields').empty();
+
+        params.forEach(param => {
+            const $formGroup = $('<div class="mb-3"></div>');
+            const $label = $(`<label class="form-label">${param.label}</label>`);
+            $formGroup.append($label);
+
+            let $input;
+            if (param.type === 'select') {
+                $input = $(`<select name="${param.name}" class="form-select" ${param.required ? 'required' : ''}></select>`);
+                param.options.forEach(option => {
+                    $input.append(`<option value="${option}">${option}</option>`);
+                });
+            } else if (param.type === 'textarea') {
+                $input = $(`<textarea name="${param.name}" class="form-control" ${param.required ? 'required' : ''} placeholder="${param.placeholder || ''}"></textarea>`);
+            } else {
+                $input = $(`<input type="${param.type}" name="${param.name}" class="form-control" ${param.required ? 'required' : ''} placeholder="${param.placeholder || ''}">`);
+            }
+
+            $formGroup.append($input);
+            $paramsFields.append($formGroup);
+        });
+
+        $('#keyword-params').show();
+    });
+
+    $('#step-form').submit(function(e) {
+        e.preventDefault();
+
+        const keyword = $('#keyword-select').val();
+        const formData = $(this).serializeArray();
+        const step = {keyword};
+
+        formData.forEach(item => {
+            step[item.name] = item.value;
+        });
+
+        $.ajax({
+            url: '{{ url_for("add_test_step", case_id=case.id if not is_new else 0) }}',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(step),
+            success: function() {
+                location.reload();
+            },
+            error: function(xhr) {
+                alert('添加步骤失败: ' + xhr.responseText);
+            }
+        });
+    });
+
+    $('.delete-step').click(function() {
+        const $card = $(this).closest('.step-card');
+        const index = $card.data('index');
+
+        if (confirm('确定要删除这个步骤吗？')) {
+            $.ajax({
+                url: '{{ url_for("delete_test_step", case_id=case.id if not is_new else 0, step_index=0) }}'.replace('0', index),
+                method: 'DELETE',
+                success: function() {
+                    location.reload();
+                },
+                error: function(xhr) {
+                    alert('删除步骤失败: ' + xhr.responseText);
+                }
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

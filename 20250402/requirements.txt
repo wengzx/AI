@@ -1,0 +1,6 @@
+flask==2.0.1
+flask-sqlalchemy==2.5.1
+flask-wtf==1.0.0
+selenium==4.1.0
+requests==2.26.0
+wtforms==3.0.1

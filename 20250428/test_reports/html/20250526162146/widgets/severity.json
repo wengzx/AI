@@ -1,0 +1,11 @@
+[ {
+  "uid" : "a0667393060ac468",
+  "name" : "test_generated_case",
+  "time" : {
+    "start" : 1748247707216,
+    "stop" : 1748247707219,
+    "duration" : 3
+  },
+  "status" : "passed",
+  "severity" : "normal"
+} ]

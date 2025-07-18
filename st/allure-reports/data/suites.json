@@ -1,0 +1,30 @@
+{
+  "uid" : "98d3104e051c652961429bf95fa0b5d6",
+  "name" : "suites",
+  "children" : [ {
+    "name" : "UI_case",
+    "children" : [ {
+      "name" : "test_baidu",
+      "children" : [ {
+        "name" : "TestLogin",
+        "children" : [ {
+          "name" : "测试打开百度",
+          "uid" : "bf2dd0b6b1f4a30e",
+          "parentUid" : "0feb4182e76d9a891dd0a31eca4026cb",
+          "status" : "passed",
+          "time" : {
+            "start" : 1749201908706,
+            "stop" : 1749201919112,
+            "duration" : 10406
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        } ],
+        "uid" : "0feb4182e76d9a891dd0a31eca4026cb"
+      } ],
+      "uid" : "3964f349973f3754fb5dae57bb2354a9"
+    } ],
+    "uid" : "7acf328c22ee9df7bf39e1d8b71ccc81"
+  } ]
+}

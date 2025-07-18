@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据库同步平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: none;
+            margin-bottom: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .sync-status-card {
+            background-color: #ffffff;
+        }
+        .progress {
+            height: 25px;
+            margin: 15px 0;
+        }
+        .table-progress {
+            height: 15px;
+            margin: 10px 0;
+        }
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .log-timestamp {
+            color: #9cdcfe;
+        }
+        .config-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .btn-sync {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border: none;
+            padding: 10px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .btn-sync:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        .status-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .status-running {
+            background-color: #e6f7ff;
+            color: #1890ff;
+        }
+        .status-completed {
+            background-color: #f6ffed;
+            color: #52c41a;
+        }
+        .status-error {
+            background-color: #fff1f0;
+            color: #f5222d;
+        }
+        .status-idle {
+            background-color: #fafafa;
+            color: #8c8c8c;
+        }
+        .table-container {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <div class="container">
+            <h1 class="display-4"><i class="fas fa-database me-3"></i>数据库同步平台</h1>
+            <p class="lead">安全地将生产数据同步到测试环境，支持数据脱敏</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card sync-status-card">
+                    <div class="card-header bg-white">
+                        <h4 class="mb-0"><i class="fas fa-sync-alt me-2"></i>同步状态</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <span>状态: </span>
+                                <span id="status-badge" class="status-badge status-idle">等待中</span>
+                            </div>
+                            <div id="timer" class="text-muted">
+                                <i class="fas fa-clock me-1"></i><span id="duration">00:00:00</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>总体进度</span>
+                                <span id="overall-progress-text">0%</span>
+                            </div>
+                            <div class="progress">
+                                <div id="overall-progress" class="progress-bar progress-bar-striped progress-bar-animated" 
+                                    role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div id="table-progress-section" class="mb-3" style="display: none;">
+                            <div class="d-flex justify-content-between">
+                                <span>当前表: <span id="current-table">-</span></span>
+                                <span id="table-progress-text">0%</span>
+                            </div>
+                            <div class="progress table-progress">
+                                <div id="table-progress" class="progress-bar bg-info" 
+                                    role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>同步详情</span>
+                                <span>表: <span id="tables-progress">0/0</span></span>
+                            </div>
+                            <div class="log-container">
+                                <div id="sync-log"></div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                            <button id="start-sync" class="btn btn-sync me-md-2">
+                                <i class="fas fa-play-circle me-2"></i>开始同步
+                            </button>
+                            <button id="reset-sync" class="btn btn-secondary">
+                                <i class="fas fa-redo me-2"></i>重置状态
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h4 class="mb-0"><i class="fas fa-cog me-2"></i>同步配置</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="config-section">
+                            <h5><i class="fas fa-database me-2"></i>数据库配置</h5>
+                            <div class="mb-3">
+                                <label class="form-label">生产数据库</label>
+                                <input type="text" class="form-control" id="source-host" placeholder="主机" value="localhost">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="source-db" placeholder="数据库名" value="production_db">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">测试数据库</label>
+                                <input type="text" class="form-control" id="target-host" placeholder="主机" value="localhost">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="target-db" placeholder="数据库名" value="test_db">
+                            </div>
+                        </div>
+
+                        <div class="config-section">
+                            <h5><i class="fas fa-shield-alt me-2"></i>脱敏规则</h5>
+                            <div class="row mb-2">
+                                <div class="col-6">
+                                    <label class="form-label">姓名</label>
+                                    <select class="form-select" id="rule-name">
+                                        <option value="name">部分隐藏</option>
+                                        <option value="mask">完全隐藏</option>
+                                        <option value="null">设为空</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">电话</label>
+                                    <select class="form-select" id="rule-phone">
+                                        <option value="phone">中间隐藏</option>
+                                        <option value="mask">完全隐藏</option>
+                                        <option value="null">设为空</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="form-label">邮箱</label>
+                                    <select class="form-select" id="rule-email">
+                                        <option value="email">部分隐藏</option>
+                                        <option value="mask">完全隐藏</option>
+                                        <option value="null">设为空</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">密码</label>
+                                    <select class="form-select" id="rule-password">
+                                        <option value="hash">哈希处理</option>
+                                        <option value="mask">完全隐藏</option>
+                                        <option value="null">设为空</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-section">
+                            <h5><i class="fas fa-table me-2"></i>表配置</h5>
+                            <div class="table-container">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>表名</th>
+                                            <th>模式</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tables-list">
+                                        <tr>
+                                            <td>users</td>
+                                            <td>全量</td>
+                                            <td><button class="btn btn-sm btn-outline-primary">编辑</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>orders</td>
+                                            <td>增量</td>
+                                            <td><button class="btn btn-sm btn-outline-primary">编辑</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm w-100">
+                                <i class="fas fa-plus me-1"></i>添加表
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-muted py-4 mt-5">
+            <p>数据库同步平台 &copy; 2023 | 安全可靠的数据同步解决方案</p>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let syncTimer = null;
+            let startTime = null;
+
+            // 更新状态显示
+            function updateStatusDisplay(status) {
+                const badge = $('#status-badge');
+                badge.removeClass('status-idle status-running status-completed status-error');
+
+                switch(status) {
+                    case 'running':
+                        badge.addClass('status-running').text('运行中');
+                        $('#start-sync').prop('disabled', true);
+                        break;
+                    case 'completed':
+                        badge.addClass('status-completed').text('已完成');
+                        $('#start-sync').prop('disabled', false);
+                        stopTimer();
+                        break;
+                    case 'error':
+                        badge.addClass('status-error').text('错误');
+                        $('#start-sync').prop('disabled', false);
+                        stopTimer();
+                        break;
+                    default: // idle
+                        badge.addClass('status-idle').text('等待中');
+                        $('#start-sync').prop('disabled', false);
+                        stopTimer();
+                }
+            }
+
+            // 更新计时器
+            function updateTimer() {
+                if (!startTime) return;
+
+                const now = new Date();
+                const diff = Math.floor((now - startTime) / 1000);
+
+                const hours = Math.floor(diff / 3600);
+                const minutes = Math.floor((diff % 3600) / 60);
+                const seconds = diff % 60;
+
+                const timeStr = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                $('#duration').text(timeStr);
+            }
+
+            // 启动计时器
+            function startTimer() {
+                startTime = new Date();
+                syncTimer = setInterval(updateTimer, 1000);
+            }
+
+            // 停止计时器
+            function stopTimer() {
+                if (syncTimer) {
+                    clearInterval(syncTimer);
+                    syncTimer = null;
+                }
+            }
+
+            // 获取同步状态
+            function fetchSyncStatus() {
+                $.get('/sync-status', function(data) {
+                    updateStatusDisplay(data.status);
+
+                    // 更新进度
+                    $('#overall-progress').css('width', data.progress + '%');
+                    $('#overall-progress-text').text(data.progress + '%');
+
+                    // 更新表进度
+                    if (data.current_table) {
+                        $('#table-progress-section').show();
+                        $('#current-table').text(data.current_table);
+                        $('#table-progress').css('width', data.table_progress + '%');
+                        $('#table-progress-text').text(data.table_progress + '%');
+                    } else {
+                        $('#table-progress-section').hide();
+                    }
+
+                    // 更新表计数
+                    if (data.total_tables > 0) {
+                        $('#tables-progress').text(`${data.completed_tables}/${data.total_tables}`);
+                    }
+
+                    // 更新日志
+                    if (data.log && data.log.length > 0) {
+                        let logHtml = '';
+                        data.log.forEach(entry => {
+                            // 从日志中提取时间戳和消息
+                            const parts = entry.split(' - ');
+                            let timestamp = '';
+                            let message = entry;
+
+                            if (parts.length >= 3) {
+                                timestamp = parts[0] + ' - ' + parts[1];
+                                message = parts.slice(2).join(' - ');
+                            }
+
+                            logHtml += `<div class="log-entry">
+                                <span class="log-timestamp">${timestamp}</span> ${message}
+                            </div>`;
+                        });
+                        $('#sync-log').html(logHtml);
+
+                        // 滚动到底部
+                        const logContainer = $('.log-container')[0];
+                        logContainer.scrollTop = logContainer.scrollHeight;
+                    }
+
+                    // 如果正在运行，继续轮询
+                    if (data.status === 'running') {
+                        setTimeout(fetchSyncStatus, 1000);
+                    }
+                });
+            }
+
+            // 开始同步
+            $('#start-sync').click(function() {
+                // 构建配置对象
+                const config = {
+                    source_db: {
+                        host: $('#source-host').val(),
+                        database: $('#source-db').val(),
+                        user: "prod_user",  // 实际应用中应从输入获取
+                        port: 3306
+                    },
+                    target_db: {
+                        host: $('#target-host').val(),
+                        database: $('#target-db').val(),
+                        user: "test_user", // 实际应用中应从输入获取
+                        port: 3306
+                    },
+                    sensitive_rules: {
+                        name: $('#rule-name').val(),
+                        phone: $('#rule-phone').val(),
+                        email: $('#rule-email').val(),
+                        password: $('#rule-password').val()
+                    },
+                    tables: [
+                        {
+                            name: "users",
+                            mode: "full",
+                            batch_size: 1000,
+                            sensitive_fields: {
+                                full_name: $('#rule-name').val(),
+                                phone_number: $('#rule-phone').val(),
+                                email: $('#rule-email').val(),
+                                password: $('#rule-password').val()
+                            }
+                        },
+                        {
+                            name: "orders",
+                            mode: "incremental",
+                            incremental_column: "last_updated",
+                            sensitive_fields: {
+                                customer_email: $('#rule-email').val(),
+                                credit_card: "mask"
+                            }
+                        }
+                    ]
+                };
+
+                // 发送请求
+                $.post('/start-sync', JSON.stringify(config), {
+                    contentType: 'application/json'
+                }).done(function(response) {
+                    if (response.status === 'success') {
+                        startTimer();
+                        fetchSyncStatus();
+                    } else {
+                        alert(response.message);
+                    }
+                });
+            });
+
+            // 重置状态
+            $('#reset-sync').click(function() {
+                $.post('/reset-sync', function() {
+                    location.reload();
+                });
+            });
+
+            // 初始状态
+            fetchSyncStatus();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+[ {
+  "uid" : "eb03bd767cf34a20",
+  "name" : "test_add_positive",
+  "time" : {
+    "start" : 1744944998391,
+    "stop" : 1744944998392,
+    "duration" : 1
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "d83b9a9efad67119",
+  "name" : "使用正确的用户名和密码登录",
+  "time" : {
+    "start" : 1744945000934,
+    "stop" : 1744945006158,
+    "duration" : 5224
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "2f0ac4b796218c55",
+  "name" : "test_add_negative",
+  "time" : {
+    "start" : 1744944998393,
+    "stop" : 1744944998393,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "severity" : "normal"
+}, {
+  "uid" : "f338b0df8577369e",
+  "name" : "test_add_zero",
+  "time" : {
+    "start" : 1744944998394,
+    "stop" : 1744944998394,
+    "duration" : 0
+  },
+  "status" : "passed",
+  "severity" : "normal"
+} ]

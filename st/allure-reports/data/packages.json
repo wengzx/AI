@@ -1,0 +1,22 @@
+{
+  "uid" : "83edc06c07f9ae9e47eb6dd1b683e4e2",
+  "name" : "packages",
+  "children" : [ {
+    "name" : "UI_case.test_baidu",
+    "children" : [ {
+      "name" : "测试打开百度",
+      "uid" : "bf2dd0b6b1f4a30e",
+      "parentUid" : "9f04f2f57cdea02d8d6046c6b7562d47",
+      "status" : "passed",
+      "time" : {
+        "start" : 1749201908706,
+        "stop" : 1749201919112,
+        "duration" : 10406
+      },
+      "flaky" : false,
+      "newFailed" : false,
+      "parameters" : [ ]
+    } ],
+    "uid" : "UI_case.test_baidu"
+  } ]
+}

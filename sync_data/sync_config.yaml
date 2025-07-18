@@ -1,0 +1,37 @@
+# 数据库配置
+source_db:
+  host: "prod-db.example.com"
+  port: 3306
+  user: "sync_user"
+  database: "production_db"
+
+target_db:
+  host: "test-db.example.com"
+  port: 3306
+  user: "test_user"
+  database: "test_db"
+
+# 数据脱敏规则
+sensitive_rules:
+  name: "partial"  # 部分隐藏
+  phone: "mask"    # 中间四位隐藏
+  email: "partial" # 用户名部分隐藏
+  password: "hash" # 哈希处理
+
+# 表同步配置
+tables:
+  - name: "users"
+    mode: "full"  # full | incremental
+    batch_size: 2000
+    sensitive_fields:
+      full_name: "name"
+      phone_number: "phone"
+      email: "email"
+      password: "hash"
+
+  - name: "orders"
+    mode: "incremental"
+    incremental_column: "last_updated"
+    sensitive_fields:
+      customer_email: "email"
+      credit_card: "null"  # 敏感字段设为null

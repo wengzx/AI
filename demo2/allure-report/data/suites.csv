@@ -1,0 +1,5 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Fri Apr 18 10:56:38 CST 2025","Fri Apr 18 10:56:38 CST 2025","1","","test_allure","TestAdd","","","test_add_positive",""
+"passed","Fri Apr 18 10:56:40 CST 2025","Fri Apr 18 10:56:46 CST 2025","5224","","test_login","TestLogin","","","使用正确的用户名和密码登录",""
+"passed","Fri Apr 18 10:56:38 CST 2025","Fri Apr 18 10:56:38 CST 2025","0","","test_allure","TestAdd","","","test_add_negative",""
+"passed","Fri Apr 18 10:56:38 CST 2025","Fri Apr 18 10:56:38 CST 2025","0","","test_allure","TestAdd","","","test_add_zero",""

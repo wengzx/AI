@@ -1,0 +1,2 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Mon May 12 15:13:10 CST 2025","Mon May 12 15:13:10 CST 2025","3","test_reports.test_js","test_api_ui","TestGeneratedCases","","","test_generated_case",""

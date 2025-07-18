@@ -1,0 +1,11 @@
+[ {
+  "uid" : "bf2dd0b6b1f4a30e",
+  "name" : "测试打开百度",
+  "time" : {
+    "start" : 1749201908706,
+    "stop" : 1749201919112,
+    "duration" : 10406
+  },
+  "status" : "passed",
+  "severity" : "normal"
+} ]

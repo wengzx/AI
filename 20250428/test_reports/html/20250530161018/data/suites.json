@@ -1,0 +1,30 @@
+{
+  "uid" : "98d3104e051c652961429bf95fa0b5d6",
+  "name" : "suites",
+  "children" : [ {
+    "name" : "test_reports.test_js",
+    "children" : [ {
+      "name" : "test_api_ui",
+      "children" : [ {
+        "name" : "TestGeneratedCases",
+        "children" : [ {
+          "name" : "test_generated_case",
+          "uid" : "a1546059af50be74",
+          "parentUid" : "3e91c3e44bf68b107a8e12dc85be2396",
+          "status" : "passed",
+          "time" : {
+            "start" : 1748592618702,
+            "stop" : 1748592618706,
+            "duration" : 4
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        } ],
+        "uid" : "3e91c3e44bf68b107a8e12dc85be2396"
+      } ],
+      "uid" : "0d28692fa9726c7034898a8415927636"
+    } ],
+    "uid" : "4dca82e07e05bfecf8e8b1a03f42b57b"
+  } ]
+}

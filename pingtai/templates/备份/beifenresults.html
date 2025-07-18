@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>测试结果</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+   <!-- 替换后的 Bootstrap CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>测试结果</h2>
+        {% if results %}
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">结果详情</h5>
+                    <pre>{{ results | safe }}</pre>
+                </div>
+            </div>
+        {% else %}
+            <p>未找到任何结果。</p>
+        {% endif %}
+        <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">返回首页</a>
+    </div>
+</body>
+</html>

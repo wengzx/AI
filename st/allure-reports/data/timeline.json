@@ -1,0 +1,26 @@
+{
+  "uid" : "ab17fc5a4eb3bca4b216b548c7f9fcbc",
+  "name" : "timeline",
+  "children" : [ {
+    "name" : "W202531113389",
+    "children" : [ {
+      "name" : "14132-MainThread",
+      "children" : [ {
+        "name" : "测试打开百度",
+        "uid" : "bf2dd0b6b1f4a30e",
+        "parentUid" : "0d0a6412124ed1ae69bc1e1ec340b18c",
+        "status" : "passed",
+        "time" : {
+          "start" : 1749201908706,
+          "stop" : 1749201919112,
+          "duration" : 10406
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "0d0a6412124ed1ae69bc1e1ec340b18c"
+    } ],
+    "uid" : "b2504ba0db347c56fa2e7919a27abd1a"
+  } ]
+}

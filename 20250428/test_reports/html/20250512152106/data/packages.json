@@ -1,0 +1,22 @@
+{
+  "uid" : "83edc06c07f9ae9e47eb6dd1b683e4e2",
+  "name" : "packages",
+  "children" : [ {
+    "name" : "test_reports.test_js.test_api_ui",
+    "children" : [ {
+      "name" : "test_generated_case",
+      "uid" : "789a7a996adaadda",
+      "parentUid" : "3e05218520aa44b243a06ce15b8f8b28",
+      "status" : "passed",
+      "time" : {
+        "start" : 1747034467088,
+        "stop" : 1747034467095,
+        "duration" : 7
+      },
+      "flaky" : false,
+      "newFailed" : false,
+      "parameters" : [ ]
+    } ],
+    "uid" : "test_reports.test_js.test_api_ui"
+  } ]
+}
